@@ -1,0 +1,15 @@
+{
+  "name": "graphql-biblioteca",
+  "version": "1.0.0",
+  "description": "API GraphQL (Apollo Server) - Caso de estudio: Biblioteca (Autor - Libro)",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.5.1",
+    "graphql": "^16.14.2"
+  }
+}
