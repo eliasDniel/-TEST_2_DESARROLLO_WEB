@@ -1,36 +1,28 @@
-// src/typeDefs.js
-// Definición del esquema GraphQL
-
 export const typeDefs = `#graphql
-  """Representa a un autor de libros"""
   type Autor {
     id: ID!
     nombre: String!
     nacionalidad: String!
     anioNacimiento: Int!
-    libros: [Libro!]!   # Relación 1 -> N (un autor tiene muchos libros)
+    libros: [Libro!]!
   }
 
-  """Representa un libro dentro de la biblioteca"""
   type Libro {
     id: ID!
     titulo: String!
     genero: String!
     anioPublicacion: Int!
     disponible: Boolean!
-    autor: Autor!       # Relación N -> 1 (un libro pertenece a un autor)
+    autor: Autor!
   }
 
   type Query {
-    # ----- Autores -----
     autores: [Autor!]!
     autor(id: ID!): Autor
 
-    # ----- Libros -----
     libros: [Libro!]!
     libro(id: ID!): Libro
 
-    # ----- Consultas con filtros (para la sustentación) -----
     librosPorGenero(genero: String!): [Libro!]!
     librosPorAutor(autorId: ID!): [Libro!]!
     librosDisponibles(disponible: Boolean!): [Libro!]!

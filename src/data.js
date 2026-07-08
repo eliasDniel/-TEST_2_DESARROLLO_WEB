@@ -1,8 +1,3 @@
-// src/data.js
-// Fuente de datos: arreglos en memoria (simulan una base de datos)
-// Caso de estudio: BIBLIOTECA
-// Entidades relacionadas: Autor (1) ---- (N) Libro
-
 export const autores = [
   {
     id: "1",

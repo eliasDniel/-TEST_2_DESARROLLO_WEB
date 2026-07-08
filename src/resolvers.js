@@ -1,21 +1,16 @@
-// src/resolvers.js
 import { autores, libros } from "./data.js";
 
-// Generador simple de IDs incrementales para las mutaciones
 let nextLibroId = 108;
 let nextAutorId = 5;
 
 export const resolvers = {
   Query: {
-    // ----- Autores -----
     autores: () => autores,
     autor: (_padre, { id }) => autores.find((a) => a.id === id),
 
-    // ----- Libros -----
     libros: () => libros,
     libro: (_padre, { id }) => libros.find((l) => l.id === id),
 
-    // ----- Filtros (para las modificaciones en vivo del docente) -----
     librosPorGenero: (_padre, { genero }) =>
       libros.filter(
         (l) => l.genero.toLowerCase() === genero.toLowerCase()
@@ -63,7 +58,6 @@ export const resolvers = {
     },
   },
 
-  // ----- Resolvers de relación (campos "virtuales" entre entidades) -----
   Autor: {
     libros: (autorPadre) =>
       libros.filter((l) => l.autorId === autorPadre.id),
